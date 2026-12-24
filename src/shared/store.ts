@@ -45,7 +45,7 @@ export interface Store {
   shopPhoto: string;
   qrCode: string;
   holder: Text;
-  licences: string[];
+  licences: { form: string; no: string }[];
   licenceValid: string;
   pharmacist: { name: Text; registration: string; photo: string };
   gstin: string;
@@ -278,7 +278,10 @@ export function buildStore(
       shopPhoto: pictureUrl(raw('Shop photo link')),
       qrCode: pictureUrl(raw('QR code link')),
       holder: field('Owner or firm name'),
-      licences: [raw('Drug licence 1'), raw('Drug licence 2')].filter(Boolean),
+      licences: [
+        { form: '20', no: raw('Drug licence 1') },
+        { form: '21', no: raw('Drug licence 2') },
+      ].filter((l) => l.no),
       licenceValid: raw('Licence valid until'),
       pharmacist: {
         name: field('Pharmacist name'),
@@ -323,7 +326,7 @@ export function checks(s: Store, now = new Date()): Check[] {
   return [
     { key: 'real', ok: !s.sample },
     { key: 'name', ok: !!s.name.hi },
-    { key: 'licence', ok: s.licences.length > 0 && !s.licences.some((l) => /sample/i.test(l)) },
+    { key: 'licence', ok: s.licences.length > 0 && !s.licences.some((l) => /sample/i.test(l.no)) },
     { key: 'holder', ok: !!s.holder.hi },
     { key: 'address', ok: !!s.address.hi && !!s.city.hi && /^\d{6}$/.test(s.pin) },
     { key: 'pharmacist', ok: !!s.pharmacist.name.hi && !!s.pharmacist.registration },

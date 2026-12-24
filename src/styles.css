@@ -25,8 +25,8 @@ h3 { font-size: 1.125rem; font-weight: 700; }
 a { color: var(--board); text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
 main:focus { outline: none; box-shadow: none; }
-.wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
-.sec { display: block; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.wrap { width: min(82.5rem, 100% - 2 * clamp(1rem, 4vw, 3rem)); margin-inline: auto; }
+.sec { display: block; padding-block: clamp(2.25rem, 4.5vw, 3.25rem); }
 .intro { max-width: 42rem; margin-top: 0.5rem; color: var(--soft); }
 .small { margin-top: 1rem; font-size: 1rem; color: var(--soft); }
 .load { padding-block: 3rem; }
@@ -48,6 +48,7 @@ app-icon { display: flex; margin-top: -0.3rem; }
 .top a { color: inherit; text-decoration: none; }
 .top-name { margin-right: auto; font-size: 1.25rem; }
 .top nav { display: flex; gap: 1.5rem; }
+.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-top: 0.2rem; }
 .top nav a:hover { text-decoration: underline; }
 .lang { min-height: 2.75rem; padding: 0.25rem 0.9rem 0; border: 1px solid #ffffff8c; border-radius: 3px; background: none; color: inherit; font: inherit; cursor: pointer; }
 
@@ -85,19 +86,20 @@ app-icon { display: flex; margin-top: -0.3rem; }
 .frame dt { color: var(--soft); }
 .frame dd { font-weight: 600; overflow-wrap: anywhere; }
 .num span { display: block; }
+.num small { margin-right: 0.6rem; font-size: 1rem; font-weight: 400; color: var(--soft); }
 .person img, .nophoto { width: 8.25rem; height: 10rem; margin-top: 1rem; border: 1px solid var(--line); }
 .person img { display: block; object-fit: cover; }
 .nophoto { display: grid; place-content: center; padding: 0.5rem; background: var(--ground); color: var(--soft); text-align: center; font-size: 1rem; line-height: 1.3; }
 .person dl div { grid-template-columns: 1fr; }
 
 .stamp { display: table; margin-top: 0.75rem; padding: 0.3rem 0.8rem 0.1rem; border: 2px solid var(--board); color: var(--board); }
-.tools { display: grid; grid-template-columns: minmax(0, 32rem) auto; align-items: end; gap: 1rem; margin-block: 1.5rem 1rem; }
+.tools { display: grid; grid-template-columns: minmax(0, 32rem) max-content; align-items: end; gap: 1rem; margin-block: 1.5rem 1rem; }
 .tools span { display: block; font-size: 1rem; font-weight: 600; }
 .tools input { width: 100%; height: 3rem; padding: 0 0.8rem; border: 1px solid #6f837e; border-radius: 3px; background: #fff; color: inherit; font: inherit; }
 .tools p { min-width: 5rem; line-height: 3rem; }
 .stock { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
 .stock th, .stock td { padding: 0.6rem 1rem; text-align: left; vertical-align: top; }
-.stock thead th { background: var(--board); color: #fff; font-size: 1rem; }
+.stock thead th { position: sticky; top: 3.5rem; z-index: 1; background: var(--board); color: #fff; font-size: 1rem; }
 .stock tbody tr { border-top: 1px solid var(--line); }
 .stock tbody th { font-weight: 600; }
 .stock small { display: block; font-size: 1rem; font-weight: 400; line-height: 1.35; color: var(--soft); }
@@ -108,6 +110,7 @@ app-icon { display: flex; margin-top: -0.3rem; }
 .st .yes { background: #d3efdc; color: #0d5a2b; }
 .st .ask { background: #ffe9ad; color: #5e4300; }
 .st .no { background: #e2e7e6; color: #46534f; }
+.count { margin-bottom: 0.6rem; color: var(--soft); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
 .chips button { min-height: 2.75rem; padding: 0.25rem 1.1rem 0; border: 1px solid #6f837e; border-radius: 1.5rem; background: #fff; color: inherit; font: inherit; cursor: pointer; }
 .chips button:hover { border-color: var(--board); }
@@ -129,7 +132,7 @@ app-icon { display: flex; margin-top: -0.3rem; }
 .faqs details:last-child { border-bottom: 1px solid var(--line); }
 .faqs summary { padding-block: 0.8rem; font-weight: 600; cursor: pointer; }
 .faqs p { max-width: 42rem; padding-bottom: 1rem; }
-.pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.5rem; }
 .pics img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 
 .visit { padding-block: clamp(2.5rem, 6vw, 4rem); background: var(--board); color: #fff; }
@@ -168,7 +171,6 @@ body:has(.poster-page) .bar { display: none !important; }
   .split { grid-template-columns: 1fr; }
 }
 @media (max-width: 46rem) {
-  .wrap { width: min(100% - 2rem, 70rem); }
   /* Only the links stay in view while scrolling, so the page keeps its space. */
   html { scroll-padding-top: 3.75rem; }
   .top { top: -3.5rem; }
@@ -183,7 +185,7 @@ body:has(.poster-page) .bar { display: none !important; }
   .facts div { padding: 0; border: 0; }
   .blister { grid-template-columns: repeat(4, 1fr); padding: 0.9rem 0.75rem; }
   .blister li { min-height: 6.5rem; font-size: 0.95rem; }
-  .frames, .rx ol, .serv, .cols { grid-template-columns: 1fr; }
+  .frames, .rx ol, .serv, .cols, .pics { grid-template-columns: 1fr; }
   .rx ol { gap: 1rem; }
   .rx li { display: grid; grid-template-columns: 2.5rem 1fr; }
   .frame dl div { grid-template-columns: 1fr; }
@@ -191,13 +193,16 @@ body:has(.poster-page) .bar { display: none !important; }
   .tools p { line-height: 1.5; }
   .stock, .stock tbody, .stock tr, .stock td, .stock tbody th { display: block; }
   .stock thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .stock tbody tr { padding: 0.8rem 1rem; }
+  .stock tbody tr { position: relative; padding: 0.8rem 1rem; }
   .stock th, .stock td { padding: 0; }
+  /* Only the name has to make room for the stock label. */
+  .stock tbody th { padding-right: 7.25rem; }
+  .stock tbody th small, .stock tbody th em { margin-right: -7.25rem; }
   .stock td:empty { display: none; }
   .stock td[data-l] { display: inline-block; margin-right: 1rem; }
   .stock .r::before { content: attr(data-l) ' '; color: var(--soft); }
   .sign .in-bar { display: none; }
-  .st { margin-top: 0.25rem; font-weight: 600; }
+  .stock .st { position: absolute; top: 0.75rem; right: 1rem; }
   .bar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: 0.75rem; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
   .bar .btn { flex: 1; }
 }

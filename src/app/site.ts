@@ -1,5 +1,5 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
-import { DayHours, Lang, Store, Text } from '../shared/store';
+import { DayHours, Lang, StockItem, Store, Text } from '../shared/store';
 import { Word, WORDS } from './words';
 
 /** The language this visitor picked earlier, if any. */
@@ -35,6 +35,8 @@ export class Site {
   readonly lang = signal<Lang>(savedLang() ?? 'hi');
   readonly store = signal<Store | null>(null);
   readonly failed = signal(false);
+  /** Null while the list is loading. */
+  readonly stock = signal<StockItem[] | null>(null);
   readonly now = signal(indiaNow());
   readonly openTill = computed(() => openUntil(this.store()?.hours ?? [], this.now()));
   /** Keeps ?store=name on preview addresses. */
@@ -54,8 +56,17 @@ export class Site {
       const store: Store = inline ? JSON.parse(inline) : await this.api<Store>('store');
       this.lang.set(savedLang() ?? store.language);
       this.store.set(store);
+      this.loadStock();
     } catch {
       this.failed.set(true);
+    }
+  }
+  async loadStock() {
+    this.stock.set(null);
+    try {
+      this.stock.set(await this.api<StockItem[]>('stock'));
+    } catch {
+      this.stock.set([]);
     }
   }
   async api<T>(name: string): Promise<T> {
@@ -75,6 +86,7 @@ export class Site {
 
   /** The Hindi form of a name, only when it differs from the English one. */
   hindi = (x: Text) => (x.hi !== x.en ? x.hi : '');
+  licenceNos = (s: Store) => s.licences.map((l) => l.no).join(', ');
   w = (k: Word) => WORDS[k][this.lang()];
   t = (x: Text | undefined) => x?.[this.lang()] ?? '';
 

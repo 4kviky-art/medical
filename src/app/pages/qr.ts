@@ -33,7 +33,7 @@ import { Site } from '../site';
           <img [src]="code()" alt="QR code" width="360" height="360" />
         }
         <p class="p-url">{{ shown }}</p>
-        <p class="p-lic">ड्रग लाइसेंस नं. {{ s.licences.join(', ') }}</p>
+        <p class="p-lic">ड्रग लाइसेंस नं. {{ site.licenceNos(s) }}</p>
         @if (s.sample) {
           <p class="p-lic"><strong>SAMPLE / नमूना</strong></p>
         }
