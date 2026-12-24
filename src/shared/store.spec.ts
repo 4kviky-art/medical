@@ -29,7 +29,11 @@ describe('content rules', () => {
   it('marks prescription medicines, and hides them when switched off', () => {
     const rows = stock(['Yes', 'A', '', '', '', 'Prescription medicine', 'Yes']);
     expect(buildStore({}, rows).store.stock[0].type).toBe('rx');
-    expect(buildStore({ 'Show prescription medicines': ['No', ''] }, rows).store.stock).toEqual([]);
+    expect(buildStore({}, rows, { showPrescription: false }).store.stock).toEqual([]);
+  });
+  it('shows the sample notice only when the store is set as a sample', () => {
+    expect(buildStore({}).store.sample).toBe(false);
+    expect(buildStore({}, {}, { sample: true }).store.sample).toBe(true);
   });
   it('skips offers and claims in both languages', () => {
     for (const t of ['20% off', 'Flat discount', '10 प्रतिशत छूट', 'गारंटी से ठीक']) expect(notAllowed(t)).toBe(true);

@@ -4,9 +4,10 @@
     "sample": {
       "sheetId": "1Azxgl-WwaTz0BTQGebgLqQA3yt0SeGiWWxQzx79bUCQ",
       "domains": [],
+      "sample": true,
+      "showPrescription": true,
       "backup": {
         "Store name": ["नमूना मेडिकल स्टोर", "Sample Medical Store"],
-        "Sample website": ["Yes", ""],
         "Phone": ["0000000000", ""],
         "Address": ["दुकान नं. 1, मुख्य बाज़ार", "Shop No. 1, Main Bazaar"],
         "City": ["लखनऊ", "Lucknow"],

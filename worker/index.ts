@@ -7,6 +7,7 @@ import {
   storeFields,
   TABS,
   type Fields,
+  type Settings,
   type Skipped,
   type Store,
   type TabName,
@@ -15,7 +16,7 @@ import {
 interface Env {
   ASSETS: Fetcher;
 }
-interface StoreConfig {
+interface StoreConfig extends Settings {
   sheetId: string;
   domains: string[];
   backup: Fields;
@@ -88,7 +89,7 @@ async function load(key: string): Promise<Loaded> {
     old.at = Date.now() - FRESH_MS + RETRY_MS;
     return old;
   }
-  const built = buildStore(tabs.Store ? storeFields(tabs.Store) : cfg.backup, tabs);
+  const built = buildStore(tabs.Store ? storeFields(tabs.Store) : cfg.backup, tabs, cfg);
   built.store.backupOnly = !tabs.Store || !tabs.Stock;
   const loaded: Loaded = {
     store: built.store,

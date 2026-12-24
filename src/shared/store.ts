@@ -61,6 +61,11 @@ export interface Store {
   /** True when the Sheet could not be read and only the backup details are shown. */
   backupOnly: boolean;
 }
+/** Settings that only the person running the website controls. They live in stores.json. */
+export interface Settings {
+  sample?: boolean;
+  showPrescription?: boolean;
+}
 export interface Skipped {
   tab: TabName;
   row: number;
@@ -181,6 +186,7 @@ const TYPES: Record<string, StockType> = {
 export function buildStore(
   fields: Fields,
   tabs: Partial<Record<TabName, string[][]>> = {},
+  settings: Settings = {},
 ): { store: Store; skipped: Skipped[] } {
   const skipped: Skipped[] = [];
   const skip = (tab: TabName, row: number, reason: string) => skipped.push({ tab, row, reason });
@@ -193,7 +199,7 @@ export function buildStore(
     skip('Store', Object.keys(fields).indexOf(k) + 2, `${k} mentions an offer or a claim`);
     return text('', '');
   };
-  const showsPrescription = !/^no$/i.test(raw('Show prescription medicines'));
+  const showsPrescription = settings.showPrescription !== false;
 
   const stock: StockItem[] = [];
   for (const r of records(tabs.Stock)) {
@@ -204,7 +210,7 @@ export function buildStore(
     else if (notAllowed(name, r.get('Name (Hindi)'), r.get('Generic name'), r.get('Pack')))
       skip('Stock', r.row, 'Mentions an offer or a claim');
     else if (type === 'rx' && !showsPrescription)
-      skip('Stock', r.row, 'Prescription medicines are switched off in the Store tab');
+      skip('Stock', r.row, 'Prescription medicines are switched off for this store');
     else {
       const s = r.get('In stock').toLowerCase();
       stock.push({
@@ -249,7 +255,7 @@ export function buildStore(
     store: {
       name: field('Store name'),
       description: field('Description'),
-      sample: yes(raw('Sample website')),
+      sample: settings.sample === true,
       tagline: promo('Main line'),
       notice: promo('Notice'),
       phone: phoneNumber(raw('Phone')),

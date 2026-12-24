@@ -3,7 +3,7 @@ import type { Check, Skipped } from '../../shared/store';
 import { Site } from '../site';
 
 const LABELS: Record<string, [string, string]> = {
-  real: ['Real store details', 'Set Sample website to No in the Store tab once the details are real'],
+  real: ['Real store details', 'Set sample to false in stores.json once the details are real'],
   name: ['Shop name', 'Fill Store name'],
   licence: ['Drug licence number', 'Fill Drug licence 1 and Drug licence 2 with the real numbers'],
   holder: ['Licence holder', 'Fill Owner or firm name'],

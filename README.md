@@ -27,22 +27,25 @@ Workers & Pages > Create application > import this GitHub repository, then use:
 
 ## Add a new store
 
-1. Copy the sample Google Sheet. Share the copy as **Anyone with the link: Viewer**.
-2. Fill in the store's details, and set **Sample website** to **No**.
+1. Copy the sample Google Sheet and name it after the store. Share the copy as **Anyone with the link: Viewer**, and give the store owner edit access to that copy only.
+2. Replace every sample detail with the store's real details.
 3. Add the store to `stores.json`. The Sheet ID is the long code in the Sheet's link.
 
    ```json
    "gupta": {
      "sheetId": "SHEET_ID",
      "domains": ["guptamedical.in"],
+     "sample": false,
+     "showPrescription": true,
      "backup": { "Store name": ["गुप्ता मेडिकल", "Gupta Medical"], "Phone": ["9XXXXXXXXX", ""] }
    }
    ```
+   `sample: true` shows a sample notice and hides the site from Google Search. `showPrescription: false` hides Schedule H, H1 and X items.
 4. Add the domain to the Worker in Cloudflare (Settings > Domains & Routes). A subdomain works the same way.
 5. Before the domain is ready, preview the store at `https://<worker address>/?store=gupta`.
 6. Open `/check` and fix anything marked Missing. Then print the poster at `/qr`.
 
-Do not rename the tabs or header rows in a Sheet.
+Do not rename the tabs or header rows in a Sheet, and do not share the Drive folder that holds all the stores' Sheets.
 
 This repository is public. Never put passwords or customer details in it or in a Sheet.
 
@@ -54,7 +57,7 @@ Checked on 24 December 2026 from press reports. The original order was not avail
 | --- | --- |
 | UP FSDA circular FSDA/OC/2026-27/3208, reported to apply from 1 November 2026 | Shows the licence, licence holder, premises, pharmacist's name, registration number and photo, and weekly stock. Provides the counter QR poster |
 | Drugs Rules 1945, Rule 65: Schedule H, H1 and X only on prescription | Marks these items "Prescription needed" and sells nothing online |
-| Draft G.S.R. 861(E), 28 September 2026, on advertising Schedule H, H1 and X (not final when checked) | Lists them as plain stock with no promotion. **Show prescription medicines** in the Sheet can switch them off |
+| Draft G.S.R. 861(E), 28 September 2026, on advertising Schedule H, H1 and X (not final when checked) | Lists them as plain stock with no promotion. `showPrescription` in `stores.json` can switch them off |
 | Drugs and Magic Remedies (Objectionable Advertisements) Act 1954 | Skips rows with common cure or guarantee wording |
 | Pharmacy Practice Regulations 2015 | Skips rows with common discount or offer wording |
 
