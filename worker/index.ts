@@ -136,9 +136,10 @@ async function page(req: Request, env: Env, url: URL): Promise<Response> {
   const shell = await env.ASSETS.fetch(new URL('/', url));
   const known = PAGES.includes(url.pathname);
   const hidden = store.sample || url.pathname !== '/';
-  const title = [store.name.hi, store.name.en, store.city.en].filter(Boolean).join(' | ');
+  const title = [...new Set([store.name.en, store.name.hi, store.city.en])].filter(Boolean).join(' | ');
   const about = `${store.name.en}, ${store.address.en}, ${store.city.en}. Drug licence, registered pharmacist, timings and weekly stock.`;
   const html = new HTMLRewriter()
+    .on('html', { element: (e) => void e.setAttribute('lang', store.language) })
     .on('title', { element: (e) => void e.setInnerContent(title) })
     .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', about) })
     .on('head', {

@@ -1,17 +1,23 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { DAYS } from '../words';
 import { Site } from '../site';
+import { Icon } from '../icon';
+import { Shelf } from './shelf';
 import { StockList } from './stock-list';
 
 @Component({
   selector: 'app-home',
-  imports: [StockList],
+  imports: [StockList, Icon, Shelf],
   template: `
     @let s = site.store()!;
     <section class="board">
       <div class="wrap">
         <div class="sign">
-          <h1>{{ site.t(s.name) }}</h1>
+          <div class="sign-text">
+          <h1>{{ s.name.en }}</h1>
+          @if (site.hindi(s.name); as hi) {
+            <p class="hi-name" lang="hi">{{ hi }}</p>
+          }
           <p class="desc">{{ site.t(s.description) }}</p>
           @if (s.since) {
             <p>{{ site.lang() === 'hi' ? s.since + ' ' + site.w('since') : site.w('since') + ' ' + s.since }}</p>
@@ -19,33 +25,51 @@ import { StockList } from './stock-list';
           <p class="tag">{{ site.t(s.tagline) }}</p>
           <div class="acts">
             @if (s.phone) {
-              <a class="btn sun in-bar" [href]="site.tel(s.phone)">{{ site.w('call') }}</a>
+              <a class="btn sun in-bar" [href]="site.tel(s.phone)"><app-icon name="phone" />{{ site.w('call') }}</a>
             }
             @if (s.whatsapp) {
-              <a class="btn line" [class.in-bar]="s.phone" [href]="site.whatsappUrl(s.whatsapp)" target="_blank" rel="noopener">{{ site.w('whatsapp') }}</a>
+              <a class="btn line" [class.in-bar]="s.phone" [href]="site.whatsappUrl(s.whatsapp)" target="_blank" rel="noopener"><app-icon name="chat" />{{ site.w('whatsapp') }}</a>
             }
             @if (s.mapsUrl) {
-              <a class="btn line" [href]="s.mapsUrl" target="_blank" rel="noopener">{{ site.w('directions') }}</a>
+              <a class="btn line" [href]="s.mapsUrl" target="_blank" rel="noopener"><app-icon name="map" />{{ site.w('directions') }}</a>
+            }
+          </div>
+          </div>
+          <div class="sign-pic">
+            @if (s.shopPhoto && !photoBroken()) {
+              <img [src]="s.shopPhoto" [alt]="s.name.en" referrerpolicy="no-referrer" (error)="photoBroken.set(true)" />
+            } @else {
+              <app-shelf />
             }
           </div>
         </div>
+        <dl class="facts">
+          @if (s.hours.length) {
+            <div>
+              <dt>{{ site.w('shopNow') }}</dt>
+              <dd [class.shut]="site.openTill() === null">
+                @if (site.openTill() === null) {
+                  {{ site.w('closedNow') }}
+                } @else if (site.lang() === 'hi') {
+                  {{ site.w('openNow') }}, {{ site.time(site.openTill()!) }} {{ site.w('until') }}
+                } @else {
+                  {{ site.w('openNow') }} {{ site.w('until') }} {{ site.time(site.openTill()!) }}
+                }
+              </dd>
+            </div>
+          }
+          @if (s.licences.length) {
+            <div><dt>{{ site.w('licNo') }}</dt><dd>{{ s.licences.join(', ') }}</dd></div>
+          }
+          @if (s.pharmacist.registration) {
+            <div><dt>{{ site.w('pharmacistReg') }}</dt><dd>{{ s.pharmacist.registration }}</dd></div>
+          }
+        </dl>
       </div>
     </section>
 
     @if (s.hours.length) {
       <section class="wrap strip" [attr.aria-label]="site.w('hours')">
-        <p class="strip-now">
-          @if (site.openTill() !== null) {
-            <strong>{{ site.w('openNow') }}</strong>
-            @if (site.lang() === 'hi') {
-              {{ site.time(site.openTill()!) }} {{ site.w('until') }}
-            } @else {
-              {{ site.w('until') }} {{ site.time(site.openTill()!) }}
-            }
-          } @else {
-            <strong>{{ site.w('closedNow') }}</strong>
-          }
-        </p>
         <ol class="blister">
           @for (h of s.hours; track $index) {
             <li [class.now]="$index === site.now().day" [class.shut]="!h.open" [attr.aria-current]="$index === site.now().day ? 'date' : null">
@@ -72,7 +96,7 @@ import { StockList } from './stock-list';
         <article class="frame">
           <h3>{{ site.w('drugLicence') }}</h3>
           <dl>
-            <div><dt>{{ site.w('shopName') }}</dt><dd>{{ site.t(s.name) }}</dd></div>
+            <div><dt>{{ site.w('shopName') }}</dt><dd>{{ s.name.en }}</dd></div>
             @if (site.t(s.holder)) {
               <div><dt>{{ site.w('holder') }}</dt><dd>{{ site.t(s.holder) }}</dd></div>
             }
@@ -210,6 +234,7 @@ import { StockList } from './stock-list';
 export class Home {
   protected readonly site = inject(Site);
   protected readonly days = DAYS;
+  protected readonly photoBroken = signal(false);
   protected readonly fullAddress = computed(() => {
     const s = this.site.store()!;
     const t = this.site.t;

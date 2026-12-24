@@ -17,8 +17,7 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "@fontsource/mukta": "^5.3.1",
-    "@fontsource/yatra-one": "^5.3.1",
+    "@fontsource/anek-devanagari": "^5.3.1",
     "qrcode": "^1.5.4",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

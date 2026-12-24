@@ -2,11 +2,13 @@ import { computed, effect, Injectable, signal } from '@angular/core';
 import { DayHours, Lang, Store, Text } from '../shared/store';
 import { Word, WORDS } from './words';
 
-function readLang(): Lang {
+/** The language this visitor picked earlier, if any. */
+function savedLang(): Lang | null {
   try {
-    return localStorage.getItem('lang') === 'en' ? 'en' : 'hi';
+    const l = localStorage.getItem('language');
+    return l === 'en' || l === 'hi' ? l : null;
   } catch {
-    return 'hi';
+    return null;
   }
 }
 
@@ -30,7 +32,7 @@ export function openUntil(hours: DayHours[], now: { day: number; minute: number 
 
 @Injectable({ providedIn: 'root' })
 export class Site {
-  readonly lang = signal<Lang>(readLang());
+  readonly lang = signal<Lang>(savedLang() ?? 'hi');
   readonly store = signal<Store | null>(null);
   readonly failed = signal(false);
   readonly now = signal(indiaNow());
@@ -41,11 +43,6 @@ export class Site {
   constructor() {
     effect(() => {
       document.documentElement.lang = this.lang();
-      try {
-        localStorage.setItem('lang', this.lang());
-      } catch {
-        // The choice is simply not remembered.
-      }
     });
     setInterval(() => this.now.set(indiaNow()), 30_000);
     this.start();
@@ -54,7 +51,9 @@ export class Site {
   private async start() {
     try {
       const inline = document.getElementById('store-data')?.textContent;
-      this.store.set(inline ? JSON.parse(inline) : await this.api('store'));
+      const store: Store = inline ? JSON.parse(inline) : await this.api<Store>('store');
+      this.lang.set(savedLang() ?? store.language);
+      this.store.set(store);
     } catch {
       this.failed.set(true);
     }
@@ -65,6 +64,17 @@ export class Site {
     return res.json();
   }
 
+  switchLang() {
+    this.lang.update((l) => (l === 'hi' ? 'en' : 'hi'));
+    try {
+      localStorage.setItem('language', this.lang());
+    } catch {
+      // The choice is simply not remembered.
+    }
+  }
+
+  /** The Hindi form of a name, only when it differs from the English one. */
+  hindi = (x: Text) => (x.hi !== x.en ? x.hi : '');
   w = (k: Word) => WORDS[k][this.lang()];
   t = (x: Text | undefined) => x?.[this.lang()] ?? '';
 

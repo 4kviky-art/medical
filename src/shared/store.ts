@@ -28,6 +28,7 @@ export interface Store {
   name: Text;
   description: Text;
   sample: boolean;
+  language: Lang;
   tagline: Text;
   notice: Text;
   phone: string;
@@ -40,6 +41,9 @@ export interface Store {
   pin: string;
   landmark: Text;
   mapsUrl: string;
+  /** Pictures kept in the store's Google Drive folder. Empty when no link is given. */
+  shopPhoto: string;
+  qrCode: string;
   holder: Text;
   licences: string[];
   licenceValid: string;
@@ -65,6 +69,8 @@ export interface Store {
 export interface Settings {
   sample?: boolean;
   showPrescription?: boolean;
+  /** Language a first-time visitor sees. */
+  language?: Lang;
 }
 export interface Skipped {
   tab: TabName;
@@ -256,6 +262,7 @@ export function buildStore(
       name: field('Store name'),
       description: field('Description'),
       sample: settings.sample === true,
+      language: settings.language === 'en' ? 'en' : 'hi',
       tagline: promo('Main line'),
       notice: promo('Notice'),
       phone: phoneNumber(raw('Phone')),
@@ -268,6 +275,8 @@ export function buildStore(
       pin: raw('PIN code'),
       landmark: field('Landmark'),
       mapsUrl: webUrl(raw('Google Maps link')),
+      shopPhoto: pictureUrl(raw('Shop photo link')),
+      qrCode: pictureUrl(raw('QR code link')),
       holder: field('Owner or firm name'),
       licences: [raw('Drug licence 1'), raw('Drug licence 2')].filter(Boolean),
       licenceValid: raw('Licence valid until'),

@@ -19,17 +19,16 @@ const PAGE = 30;
           <span>{{ site.w('search') }}</span>
           <input type="search" autocomplete="off" [value]="query()" (input)="query.set($any($event.target).value)" />
         </label>
-        <label>
-          <span>{{ site.w('group') }}</span>
-          <select (change)="group.set($any($event.target).value)">
-            <option value="">{{ site.w('all') }}</option>
-            @for (g of groups(); track g.en) {
-              <option [value]="g.en">{{ site.t(g) }}</option>
-            }
-          </select>
-        </label>
         <p role="status">{{ found().length }} {{ site.w('results') }}</p>
       </div>
+      @if (groups().length > 1) {
+        <div class="chips" role="group" [attr.aria-label]="site.w('group')">
+          <button type="button" [attr.aria-pressed]="!group()" (click)="group.set('')">{{ site.w('all') }}</button>
+          @for (g of groups(); track g.en) {
+            <button type="button" [attr.aria-pressed]="group() === g.en" (click)="group.set(g.en)">{{ site.t(g) }}</button>
+          }
+        </div>
+      }
       @if (found().length) {
         <table class="stock">
           <thead>
@@ -47,7 +46,8 @@ const PAGE = 30;
             @for (i of found().slice(0, shown()); track $index) {
               <tr>
                 <th scope="row">
-                  {{ site.t(i.name) }}
+                  {{ i.name.en }}
+                  @if (site.hindi(i.name); as hi) {<small lang="hi">{{ hi }}</small>}
                   @if (i.generic) {<small>{{ i.generic }}</small>}
                   @if (i.type === 'rx') {<em>{{ site.w('rx') }}</em>}
                 </th>
@@ -56,7 +56,7 @@ const PAGE = 30;
                 @if (has().purchase) {<td class="r" [attr.data-l]="site.w('purchase')">{{ rupees(i.purchase) }}</td>}
                 @if (has().mrp) {<td class="r" [attr.data-l]="site.w('mrp')">{{ rupees(i.mrp) }}</td>}
                 @if (has().selling) {<td class="r" [attr.data-l]="site.w('selling')">{{ rupees(i.selling) }}</td>}
-                <td class="st" [class]="i.stock"><i aria-hidden="true"></i>{{ site.w(i.stock) }}</td>
+                <td class="st"><span [class]="i.stock">{{ site.w(i.stock) }}</span></td>
               </tr>
             }
           </tbody>
