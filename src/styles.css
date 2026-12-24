@@ -48,6 +48,7 @@ app-icon { display: flex; margin-top: -0.3rem; }
 .top a { color: inherit; text-decoration: none; }
 .top-name { margin-right: auto; font-size: 1.25rem; }
 .top nav { display: flex; gap: 1.5rem; }
+.top nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-top: 0.2rem; }
 .top nav a:hover { text-decoration: underline; }
 .lang { min-height: 2.75rem; padding: 0.25rem 0.9rem 0; border: 1px solid #ffffff8c; border-radius: 3px; background: none; color: inherit; font: inherit; cursor: pointer; }
 
@@ -92,7 +93,7 @@ app-icon { display: flex; margin-top: -0.3rem; }
 .person dl div { grid-template-columns: 1fr; }
 
 .stamp { display: table; margin-top: 0.75rem; padding: 0.3rem 0.8rem 0.1rem; border: 2px solid var(--board); color: var(--board); }
-.tools { display: grid; grid-template-columns: minmax(0, 32rem) auto; align-items: end; gap: 1rem; margin-block: 1.5rem 1rem; }
+.tools { display: grid; grid-template-columns: minmax(0, 32rem) max-content; align-items: end; gap: 1rem; margin-block: 1.5rem 1rem; }
 .tools span { display: block; font-size: 1rem; font-weight: 600; }
 .tools input { width: 100%; height: 3rem; padding: 0 0.8rem; border: 1px solid #6f837e; border-radius: 3px; background: #fff; color: inherit; font: inherit; }
 .tools p { min-width: 5rem; line-height: 3rem; }
@@ -192,13 +193,16 @@ body:has(.poster-page) .bar { display: none !important; }
   .tools p { line-height: 1.5; }
   .stock, .stock tbody, .stock tr, .stock td, .stock tbody th { display: block; }
   .stock thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .stock tbody tr { padding: 0.8rem 1rem; }
+  .stock tbody tr { position: relative; padding: 0.8rem 1rem; }
   .stock th, .stock td { padding: 0; }
+  /* Only the name has to make room for the stock label. */
+  .stock tbody th { padding-right: 7.25rem; }
+  .stock tbody th small, .stock tbody th em { margin-right: -7.25rem; }
   .stock td:empty { display: none; }
   .stock td[data-l] { display: inline-block; margin-right: 1rem; }
   .stock .r::before { content: attr(data-l) ' '; color: var(--soft); }
   .sign .in-bar { display: none; }
-  .st { margin-top: 0.25rem; font-weight: 600; }
+  .stock .st { position: absolute; top: 0.75rem; right: 1rem; }
   .bar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: 0.75rem; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
   .bar .btn { flex: 1; }
 }

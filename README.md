@@ -25,6 +25,8 @@ Workers & Pages > Create application > import this GitHub repository, then use:
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 
+The stock list loads from `/api/stock` after the page opens, so a list of thousands of items does not slow the first view. **Download full list** gives the whole list as a CSV file that Excel opens.
+
 ## Add a new store
 
 1. Copy the sample Google Sheet and name it after the store. Share the copy as **Anyone with the link: Viewer**, and give the store owner edit access to that copy only.
