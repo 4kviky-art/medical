@@ -91,9 +91,9 @@ app-icon { display: flex; }
 .person dl div { grid-template-columns: 1fr; }
 
 .stamp { display: table; margin-top: 0.75rem; padding: 0.15rem 0.8rem; border: 2px solid var(--board); color: var(--board); }
-.tools { display: grid; grid-template-columns: 1fr minmax(12rem, 17rem) auto; align-items: end; gap: 1rem; margin-block: 1.5rem 1rem; }
+.tools { display: grid; grid-template-columns: minmax(0, 32rem) auto; align-items: end; gap: 1rem; margin-block: 1.5rem 1rem; }
 .tools span { display: block; font-size: 1rem; font-weight: 600; }
-.tools input, .tools select { width: 100%; height: 3rem; padding: 0 0.8rem; border: 1px solid #6f837e; border-radius: 3px; background: #fff; color: inherit; font: inherit; }
+.tools input { width: 100%; height: 3rem; padding: 0 0.8rem; border: 1px solid #6f837e; border-radius: 3px; background: #fff; color: inherit; font: inherit; }
 .tools p { min-width: 5rem; line-height: 3rem; }
 .stock { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
 .stock th, .stock td { padding: 0.6rem 1rem; text-align: left; vertical-align: top; }
@@ -104,11 +104,14 @@ app-icon { display: flex; }
 .stock em { display: block; width: fit-content; margin-top: 0.2rem; padding: 0 0.5rem; border: 1px solid var(--rx); color: var(--rx); font-size: 0.95rem; font-style: normal; line-height: 1.5; }
 .stock .r { text-align: right; font-variant-numeric: tabular-nums; }
 .st { white-space: nowrap; }
-.st i { display: inline-block; width: 1.3rem; height: 0.7rem; margin-right: 0.5rem; border: 2px solid var(--board); border-radius: 1rem; }
-.st.yes i { background: var(--board); }
-.st.ask i { background: linear-gradient(90deg, var(--board) 50%, transparent 50%); }
-.st.no { color: var(--soft); }
-.st.no i { border-color: #7d8e8a; }
+.st span { display: inline-block; padding: 0.05rem 0.7rem; border-radius: 1rem; font-size: 1rem; font-weight: 600; }
+.st .yes { background: #d3efdc; color: #0d5a2b; }
+.st .ask { background: #ffe9ad; color: #5e4300; }
+.st .no { background: #e2e7e6; color: #46534f; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
+.chips button { min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid #6f837e; border-radius: 1.5rem; background: #fff; color: inherit; font: inherit; cursor: pointer; }
+.chips button:hover { border-color: var(--board); }
+.chips [aria-pressed='true'] { border-color: var(--board); background: var(--board); color: #fff; font-weight: 600; }
 .more { margin-top: 1rem; }
 .empty { margin-top: 1.25rem; padding: 1.25rem; border: 1px solid var(--line); background: #fff; }
 
