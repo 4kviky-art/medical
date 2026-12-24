@@ -30,7 +30,7 @@ h3 { font-size: 1.125rem; font-weight: 700; }
 a { color: var(--board); text-underline-offset: 0.2em; }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
 main:focus { outline: none; box-shadow: none; }
-.wrap { width: min(82.5rem, 100% - 2 * clamp(1rem, 4vw, 3rem)); margin-inline: auto; }
+.wrap { width: min(120rem, 100% - 2 * clamp(1rem, 3vw, 3rem)); margin-inline: auto; }
 .sec { display: block; padding-block: clamp(2.25rem, 4.5vw, 3.25rem); }
 .intro { max-width: 42rem; margin-top: 0.5rem; color: var(--soft); }
 .small { margin-top: 1rem; font-size: 1rem; color: var(--soft); }
@@ -61,6 +61,11 @@ app-icon { display: flex; margin-top: -0.3rem; }
 .board { padding-block: clamp(1.25rem, 3vw, 2rem) 6.5rem; background: var(--board); color: #fff; }
 .sign { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.75rem, 4vw, 3.25rem); border: 3px solid var(--sun); outline: 1px solid var(--sun); outline-offset: -11px; }
 .sign h1 { font-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem); line-height: 1.05; overflow-wrap: anywhere; text-wrap: balance; }
+/* Large screens: a bigger shop name, and a photo that does not push the timings off the screen. */
+@media (min-width: 100rem) {
+  .sign { grid-template-columns: 1fr 34rem; }
+  .sign h1 { font-size: 6rem; }
+}
 .hi-name { margin-top: 0.35rem; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); font-weight: 600; line-height: 1.35; }
 .sign-pic img, .sign-pic svg { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-top: 1.25rem; }
