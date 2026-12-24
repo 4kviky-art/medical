@@ -17,7 +17,7 @@ const PAGE = 30;
       <div class="tools">
         <label>
           <span>{{ site.w('search') }}</span>
-          <input type="search" autocomplete="off" [value]="query()" (input)="query.set($any($event.target).value)" />
+          <input type="search" autocomplete="off" [placeholder]="site.w('searchHint')" [value]="query()" (input)="query.set($any($event.target).value)" />
         </label>
         <p role="status">{{ found().length }} {{ site.w('results') }}</p>
       </div>

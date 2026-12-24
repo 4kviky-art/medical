@@ -162,7 +162,7 @@ async function page(req: Request, env: Env, url: URL): Promise<Response> {
             store.name.en,
             `${store.address.en}, ${store.city.en} ${store.pin}`,
             `Phone: ${store.phone}`,
-            `Drug licence: ${store.licences.join(', ')}`,
+            `Drug licence: ${store.licences.map((l) => l.no).join(', ')}`,
             `Pharmacist: ${store.pharmacist.name.en} (${store.pharmacist.registration})`,
           ].join('. '),
         ),

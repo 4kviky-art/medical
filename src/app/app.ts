@@ -37,7 +37,7 @@ import { Site } from './site';
           <p>{{ site.w('footer') }}</p>
           <p class="foot-row">
             <span>{{ s.name.en }}</span>
-            <span>{{ site.w('licNo') }} {{ s.licences.join(', ') }}</span>
+            <span>{{ site.w('licNo') }} {{ site.licenceNos(s) }}</span>
             <a routerLink="/privacy" queryParamsHandling="preserve">{{ site.w('privacy') }}</a>
           </p>
         </div>

@@ -75,6 +75,7 @@ export class Site {
 
   /** The Hindi form of a name, only when it differs from the English one. */
   hindi = (x: Text) => (x.hi !== x.en ? x.hi : '');
+  licenceNos = (s: Store) => s.licences.map((l) => l.no).join(', ');
   w = (k: Word) => WORDS[k][this.lang()];
   t = (x: Text | undefined) => x?.[this.lang()] ?? '';
 

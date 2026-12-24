@@ -59,7 +59,7 @@ import { StockList } from './stock-list';
             </div>
           }
           @if (s.licences.length) {
-            <div><dt>{{ site.w('licNo') }}</dt><dd>{{ s.licences.join(', ') }}</dd></div>
+            <div><dt>{{ site.w('licNo') }}</dt><dd>{{ site.licenceNos(s) }}</dd></div>
           }
           @if (s.pharmacist.registration) {
             <div><dt>{{ site.w('pharmacistReg') }}</dt><dd>{{ s.pharmacist.registration }}</dd></div>
@@ -101,7 +101,7 @@ import { StockList } from './stock-list';
               <div><dt>{{ site.w('holder') }}</dt><dd>{{ site.t(s.holder) }}</dd></div>
             }
             @if (s.licences.length) {
-              <div><dt>{{ site.w('licenceNos') }}</dt><dd class="num">@for (l of s.licences; track l) {<span>{{ l }}</span>}</dd></div>
+              <div><dt>{{ site.w('licenceNos') }}</dt><dd class="num">@for (l of s.licences; track l.form) {<span><small>{{ site.w('form') }} {{ l.form }}</small>{{ l.no }}</span>}</dd></div>
             }
             <div><dt>{{ site.w('premises') }}</dt><dd>{{ fullAddress() }}</dd></div>
             @if (s.licenceValid) {
