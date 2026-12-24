@@ -11,6 +11,8 @@ import {
   type Skipped,
   type Store,
   type TabName,
+  theme,
+  THEMES,
 } from '../src/shared/store';
 
 interface Env {
@@ -136,10 +138,13 @@ async function page(req: Request, env: Env, url: URL): Promise<Response> {
   const shell = await env.ASSETS.fetch(new URL('/', url));
   const known = PAGES.includes(url.pathname);
   const hidden = store.sample || url.pathname !== '/';
+  // ?theme=blue shows another colour, on sample stores only.
+  const colour = (store.sample && theme(url.searchParams.get('theme'))) || store.theme;
   const title = [...new Set([store.name.en, store.name.hi, store.city.en])].filter(Boolean).join(' | ');
   const about = `${store.name.en}, ${store.address.en}, ${store.city.en}. Drug licence, registered pharmacist, timings and weekly stock.`;
   const html = new HTMLRewriter()
-    .on('html', { element: (e) => void e.setAttribute('lang', store.language) })
+    .on('html', { element: (e) => void e.setAttribute('lang', store.language).setAttribute('data-theme', colour) })
+    .on('meta[name="theme-color"]', { element: (e) => void e.setAttribute('content', THEMES[colour]) })
     .on('title', { element: (e) => void e.setInnerContent(title) })
     .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', about) })
     .on('head', {

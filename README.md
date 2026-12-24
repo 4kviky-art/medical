@@ -55,6 +55,10 @@ Do not rename the tabs or header rows in a Sheet, and do not share the Drive fol
 
 This repository is public. Never put passwords or customer details in it or in a Sheet.
 
+## Colour themes
+
+In the Store tab, add a row named `Colour theme` and write Green, Blue, Maroon or Purple in the Hindi column. Without it, the website is green. On a sample store, add `?theme=blue` to the address to show a customer another colour.
+
 ## Rules the website follows
 
 Checked on 24 December 2026 from press reports. The original order was not available online, so confirm the wording with the district Drug Inspector.

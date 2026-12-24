@@ -3,6 +3,14 @@
 export type Lang = 'hi' | 'en';
 export type Text = Record<Lang, string>;
 export type Fields = Record<string, [string, string]>;
+/** Colour themes, each with its browser bar colour. The colours themselves are in styles.css. */
+export const THEMES = { green: '#0b4f45', blue: '#12467f', maroon: '#7a1f33', purple: '#4b2e78' };
+export type Theme = keyof typeof THEMES;
+export const theme = (v: string | null): Theme | null => {
+  const name = (v ?? '').trim().toLowerCase();
+  return Object.hasOwn(THEMES, name) ? (name as Theme) : null;
+};
+
 export type StockType = 'general' | 'otc' | 'rx';
 export type TabName = 'Store' | 'Hours' | 'Stock' | 'Services' | 'FAQs' | 'Photos';
 
@@ -29,6 +37,7 @@ export interface Store {
   description: Text;
   sample: boolean;
   language: Lang;
+  theme: Theme;
   tagline: Text;
   notice: Text;
   phone: string;
@@ -263,6 +272,7 @@ export function buildStore(
       description: field('Description'),
       sample: settings.sample === true,
       language: settings.language === 'en' ? 'en' : 'hi',
+      theme: theme(raw('Colour theme')) ?? 'green',
       tagline: promo('Main line'),
       notice: promo('Notice'),
       phone: phoneNumber(raw('Phone')),
