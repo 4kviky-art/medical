@@ -15,6 +15,8 @@ export const WORDS = {
   whatsapp: w('WhatsApp पर पूछें', 'Ask on WhatsApp'),
   directions: w('रास्ता देखें', 'Get directions'),
   licNo: w('ड्रग लाइसेंस नं.', 'Drug licence no.'),
+  shopNow: w('दुकान', 'Shop'),
+  pharmacistReg: w('रजिस्टर्ड फार्मासिस्ट नं.', 'Registered pharmacist no.'),
   openNow: w('अभी खुला है', 'Open now'),
   closedNow: w('अभी बंद है', 'Closed now'),
   until: w('बजे तक', 'until'),

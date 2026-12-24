@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { Icon } from './icon';
 import { Site } from './site';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, Icon],
   template: `
     @if (site.store(); as s) {
       <a class="skip" href="#main" (click)="skip($event)">{{ site.w('skip') }}</a>
@@ -42,9 +43,9 @@ import { Site } from './site';
       </footer>
       @if (s.phone) {
         <div class="bar">
-          <a class="btn sun" [href]="site.tel(s.phone)">{{ site.w('call') }}</a>
+          <a class="btn sun" [href]="site.tel(s.phone)"><app-icon name="phone" />{{ site.w('call') }}</a>
           @if (s.whatsapp) {
-            <a class="btn" [href]="site.whatsappUrl(s.whatsapp)" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn" [href]="site.whatsappUrl(s.whatsapp)" target="_blank" rel="noopener"><app-icon name="chat" />WhatsApp</a>
           }
         </div>
       }
