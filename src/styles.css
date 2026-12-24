@@ -109,6 +109,7 @@ app-icon { display: flex; margin-top: -0.3rem; }
 .st .yes { background: #d3efdc; color: #0d5a2b; }
 .st .ask { background: #ffe9ad; color: #5e4300; }
 .st .no { background: #e2e7e6; color: #46534f; }
+.count { margin-bottom: 0.6rem; color: var(--soft); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
 .chips button { min-height: 2.75rem; padding: 0.25rem 1.1rem 0; border: 1px solid #6f837e; border-radius: 1.5rem; background: #fff; color: inherit; font: inherit; cursor: pointer; }
 .chips button:hover { border-color: var(--board); }
@@ -183,7 +184,7 @@ body:has(.poster-page) .bar { display: none !important; }
   .facts div { padding: 0; border: 0; }
   .blister { grid-template-columns: repeat(4, 1fr); padding: 0.9rem 0.75rem; }
   .blister li { min-height: 6.5rem; font-size: 0.95rem; }
-  .frames, .rx ol, .serv, .cols { grid-template-columns: 1fr; }
+  .frames, .rx ol, .serv, .cols, .pics { grid-template-columns: 1fr; }
   .rx ol { gap: 1rem; }
   .rx li { display: grid; grid-template-columns: 2.5rem 1fr; }
   .frame dl div { grid-template-columns: 1fr; }

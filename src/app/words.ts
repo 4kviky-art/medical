@@ -57,7 +57,9 @@ export const WORDS = {
   no: w('अभी नहीं है', 'Out of stock'),
   rx: w('डॉक्टर का पर्चा ज़रूरी', 'Prescription needed'),
   more: w('और दिखाएँ', 'Show more'),
-  results: w('मिले', 'found'),
+  stockLoading: w('स्टॉक सूची खुल रही है…', 'Loading the stock list…'),
+  retry: w('दोबारा कोशिश करें', 'Try again'),
+  download: w('पूरी सूची डाउनलोड करें', 'Download full list'),
   none: w(
     'इस नाम से कुछ नहीं मिला। स्पेलिंग बदलकर देखें, या दुकान पर फ़ोन करके पूछें।',
     'Nothing found with that name. Try another spelling, or call the shop to ask.',

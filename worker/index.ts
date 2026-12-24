@@ -167,9 +167,10 @@ async function page(req: Request, env: Env, url: URL): Promise<Response> {
           ].join('. '),
         ),
     })
+    // The stock list can be long, so the page asks for it separately after it opens.
     .on('body', {
       element: (e) =>
-        void e.append(`<script type="application/json" id="store-data">${safe(store)}</script>`, {
+        void e.append(`<script type="application/json" id="store-data">${safe({ ...store, stock: [] })}</script>`, {
           html: true,
         }),
     })
@@ -188,6 +189,12 @@ export default {
     const url = new URL(req.url);
     const path = url.pathname;
     if (path === '/api/store') return json((await load(pickStore(url))).store);
+    if (path === '/api/stock') {
+      const { store } = await load(pickStore(url));
+      return Response.json(store.stock, {
+        headers: { ...SECURITY, 'Cache-Control': 'public, max-age=60', 'X-Robots-Tag': 'noindex' },
+      });
+    }
     if (path === '/api/check') {
       const { store, skipped } = await load(pickStore(url));
       return json({ checks: checks(store), skipped, stockCount: store.stock.length });
