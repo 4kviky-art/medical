@@ -37,6 +37,7 @@ main:focus { outline: none; box-shadow: none; }
 .btn:hover { background: var(--board-deep); }
 .btn.sun { border-color: var(--sun); background: var(--sun); color: var(--ink); }
 .btn.sun:hover { background: #ffd65f; }
+.btn.plain { background: #fff; color: var(--board); }
 .btn.line { border-color: #ffffff8c; background: none; }
 .btn.line:hover { border-color: #fff; }
 

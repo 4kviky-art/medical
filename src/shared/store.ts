@@ -41,6 +41,9 @@ export interface Store {
   pin: string;
   landmark: Text;
   mapsUrl: string;
+  /** Pictures kept in the store's Google Drive folder. Empty when no link is given. */
+  shopPhoto: string;
+  qrCode: string;
   holder: Text;
   licences: string[];
   licenceValid: string;
@@ -272,6 +275,8 @@ export function buildStore(
       pin: raw('PIN code'),
       landmark: field('Landmark'),
       mapsUrl: webUrl(raw('Google Maps link')),
+      shopPhoto: pictureUrl(raw('Shop photo link')),
+      qrCode: pictureUrl(raw('QR code link')),
       holder: field('Owner or firm name'),
       licences: [raw('Drug licence 1'), raw('Drug licence 2')].filter(Boolean),
       licenceValid: raw('Licence valid until'),

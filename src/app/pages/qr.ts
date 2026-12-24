@@ -10,7 +10,15 @@ import { Site } from '../site';
       <div class="noprint">
         <h1>बिलिंग काउंटर का QR पोस्टर</h1>
         <p>Print this page on A4 paper and place it where customers can see it at the billing counter. Print it only after the store’s final domain is working, because the code opens the address shown below it.</p>
-        <button type="button" class="btn" (click)="print()">Print poster</button>
+        @if (s.qrCode && !broken()) {
+          <p>This QR picture comes from the QR code link in the store’s Sheet. Scan it once before printing, and check that it opens the address shown below it.</p>
+        }
+        <p class="acts">
+          <button type="button" class="btn" (click)="print()">Print poster</button>
+          @if (code()) {
+            <a class="btn plain" [href]="code()" [download]="s.name.en + ' QR.png'">Download QR picture</a>
+          }
+        </p>
       </div>
       <article class="poster">
         <p class="p-name">{{ s.name.en }}</p>
@@ -19,7 +27,9 @@ import { Site } from '../site';
         }
         <p class="p-ask">लाइसेंस, फार्मासिस्ट और दवा का स्टॉक देखने के लिए स्कैन करें</p>
         <p class="p-ask2">Scan to see our licence, pharmacist and medicine stock</p>
-        @if (code()) {
+        @if (s.qrCode && !broken()) {
+          <img [src]="s.qrCode" alt="QR code" width="360" height="360" referrerpolicy="no-referrer" (error)="broken.set(true)" />
+        } @else if (code()) {
           <img [src]="code()" alt="QR code" width="360" height="360" />
         }
         <p class="p-url">{{ shown }}</p>
@@ -36,6 +46,7 @@ export class Qr {
   private readonly url = `${location.origin}/${this.site.query ? `?store=${encodeURIComponent(this.site.query)}` : ''}`;
   protected readonly shown = this.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
   protected readonly code = signal('');
+  protected readonly broken = signal(false);
   constructor() {
     QRCode.toDataURL(this.url, { errorCorrectionLevel: 'M', margin: 2, width: 1080 }).then((c) => this.code.set(c));
   }

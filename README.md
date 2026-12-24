@@ -44,7 +44,10 @@ Workers & Pages > Create application > import this GitHub repository, then use:
    `sample: true` shows a sample notice and hides the site from Google Search. `showPrescription: false` hides Schedule H, H1 and X items. `language` is the one a first-time visitor sees, `hi` or `en`.
 4. Add the domain to the Worker in Cloudflare (Settings > Domains & Routes). A subdomain works the same way.
 5. Before the domain is ready, preview the store at `https://<worker address>/?store=gupta`.
-6. Open `/check` and fix anything marked Missing. Then print the poster at `/qr`.
+6. Make a Drive folder for the store's pictures and share it as **Anyone with the link: Viewer**. Download the QR picture from `/qr`, keep it there with the photos, and paste each picture's link in the Store tab. Without a QR link, the website makes the code itself.
+7. Open `/check` and fix anything marked Missing. Then print the poster at `/qr`.
+
+Everything in the picture folder can be opened by anyone with its link, so keep licence scans and bills out of it.
 
 Do not rename the tabs or header rows in a Sheet, and do not share the Drive folder that holds all the stores' Sheets.
 

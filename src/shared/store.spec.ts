@@ -39,6 +39,11 @@ describe('content rules', () => {
     expect(buildStore({}).store.language).toBe('hi');
     expect(buildStore({}, {}, { language: 'en' }).store.language).toBe('en');
   });
+  it('reads the shop photo and QR code from Drive links', () => {
+    const s = buildStore({ 'QR code link': ['https://drive.google.com/file/d/qr1/view', ''] }).store;
+    expect(s.qrCode).toContain('thumbnail?id=qr1');
+    expect(s.shopPhoto).toBe('');
+  });
   it('skips offers and claims in both languages', () => {
     for (const t of ['20% off', 'Flat discount', '10 प्रतिशत छूट', 'गारंटी से ठीक']) expect(notAllowed(t)).toBe(true);
     for (const t of ['Sugar free sweetener', 'Alcohol-free wipes', 'पर्चा लाइए']) expect(notAllowed(t)).toBe(false);
