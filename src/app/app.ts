@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Icon } from './icon';
@@ -56,6 +57,10 @@ import { Site } from './site';
 })
 export class App {
   protected readonly site = inject(Site);
+  constructor() {
+    // Menu links stop below the sticky header, which is shorter on phones.
+    inject(ViewportScroller).setOffset(() => [0, matchMedia('(max-width: 46rem)').matches ? 60 : 72]);
+  }
   protected skip(e: Event) {
     e.preventDefault();
     document.getElementById('main')?.focus();
