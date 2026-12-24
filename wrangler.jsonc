@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must be the same as the Worker name in the Cloudflare dashboard.
+  "name": "medical",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "dist/medical/browser",
+    "binding": "ASSETS",
+    // Pages need the store details, so the Worker answers them. Scripts, fonts and pictures are served directly.
+    "run_worker_first": ["/", "/qr", "/privacy", "/check", "/api/*"]
+  },
+  "observability": { "enabled": true }
+}

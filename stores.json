@@ -1,0 +1,18 @@
+{
+  "defaultStore": "sample",
+  "stores": {
+    "sample": {
+      "sheetId": "1Azxgl-WwaTz0BTQGebgLqQA3yt0SeGiWWxQzx79bUCQ",
+      "domains": [],
+      "backup": {
+        "Store name": ["नमूना मेडिकल स्टोर", "Sample Medical Store"],
+        "Sample website": ["Yes", ""],
+        "Phone": ["0000000000", ""],
+        "Address": ["दुकान नं. 1, मुख्य बाज़ार", "Shop No. 1, Main Bazaar"],
+        "City": ["लखनऊ", "Lucknow"],
+        "Drug licence 1": ["SAMPLE-20-0000", ""],
+        "Drug licence 2": ["SAMPLE-21-0000", ""]
+      }
+    }
+  }
+}
