@@ -11,6 +11,7 @@
   --ink: #12241f;
   --soft: #4b5f5a;
   --sun: #ffc72c;
+  --gold: #c99700;
   --rx: #b3261e;
   --line: #b9c6c3;
 }
@@ -75,10 +76,10 @@ app-icon { display: flex; }
 .blister .shut { background: #dfe7e5; box-shadow: inset 0 4px 0 #b4c1be, 0 0 0 4px #ffffff8c, 0 0 0 5px #9fafac; color: var(--soft); }
 .notice { display: block; margin-top: 1.5rem; padding: 0.75rem 1.25rem; border-left: 6px solid var(--sun); background: #fff; font-weight: 600; }
 
-/* Licences hang in frames on the wall */
+/* Certificates with a green and gold border */
 .frames { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; margin-top: 1.75rem; }
-.frame { padding: clamp(1.25rem, 3vw, 2rem); border: 10px solid #5a3b22; background: #fff; box-shadow: inset 0 0 0 1px #cfd8d6, 0 3px 0 #3d2714; }
-.frame h3 { font-size: 1.5rem; line-height: 1.3; }
+.frame { padding: clamp(1.5rem, 3vw, 2.25rem); border: 2px solid var(--board); outline: 1px solid var(--gold); outline-offset: -9px; background: #fff; }
+.frame h3 { color: var(--board); font-size: 1.5rem; line-height: 1.3; }
 .frame dl { margin-top: 0.75rem; }
 .frame dl div { display: grid; grid-template-columns: 10.5rem 1fr; gap: 0 1rem; padding-block: 0.45rem; border-top: 1px solid var(--line); }
 .frame dt { color: var(--soft); }
