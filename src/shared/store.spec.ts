@@ -35,6 +35,10 @@ describe('content rules', () => {
     expect(buildStore({}).store.sample).toBe(false);
     expect(buildStore({}, {}, { sample: true }).store.sample).toBe(true);
   });
+  it('opens in Hindi unless the store is set to English', () => {
+    expect(buildStore({}).store.language).toBe('hi');
+    expect(buildStore({}, {}, { language: 'en' }).store.language).toBe('en');
+  });
   it('skips offers and claims in both languages', () => {
     for (const t of ['20% off', 'Flat discount', '10 प्रतिशत छूट', 'गारंटी से ठीक']) expect(notAllowed(t)).toBe(true);
     for (const t of ['Sugar free sweetener', 'Alcohol-free wipes', 'पर्चा लाइए']) expect(notAllowed(t)).toBe(false);

@@ -13,7 +13,7 @@ import { Site } from './site';
       }
       <header class="top">
         <div class="wrap top-row">
-          <a class="top-name" routerLink="/" queryParamsHandling="preserve">{{ site.t(s.name) }}</a>
+          <a class="top-name" routerLink="/" queryParamsHandling="preserve">{{ s.name.en }}</a>
           <nav aria-label="Main">
             <a routerLink="/" fragment="licence" queryParamsHandling="preserve">{{ site.w('navLicence') }}</a>
             <a routerLink="/" fragment="stock" queryParamsHandling="preserve">{{ site.w('navStock') }}</a>
@@ -23,7 +23,7 @@ import { Site } from './site';
             type="button"
             class="lang"
             [attr.lang]="site.lang() === 'hi' ? 'en' : 'hi'"
-            (click)="site.lang.set(site.lang() === 'hi' ? 'en' : 'hi')"
+            (click)="site.switchLang()"
           >
             {{ site.lang() === 'hi' ? 'English' : 'हिन्दी' }}
           </button>
@@ -34,7 +34,7 @@ import { Site } from './site';
         <div class="wrap">
           <p>{{ site.w('footer') }}</p>
           <p class="foot-row">
-            <span>{{ site.t(s.name) }}</span>
+            <span>{{ s.name.en }}</span>
             <span>{{ site.w('licNo') }} {{ s.licences.join(', ') }}</span>
             <a routerLink="/privacy" queryParamsHandling="preserve">{{ site.w('privacy') }}</a>
           </p>

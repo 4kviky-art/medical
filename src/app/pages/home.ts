@@ -11,7 +11,10 @@ import { StockList } from './stock-list';
     <section class="board">
       <div class="wrap">
         <div class="sign">
-          <h1>{{ site.t(s.name) }}</h1>
+          <h1>{{ s.name.en }}</h1>
+          @if (site.hindi(s.name); as hi) {
+            <p class="hi-name" lang="hi">{{ hi }}</p>
+          }
           <p class="desc">{{ site.t(s.description) }}</p>
           @if (s.since) {
             <p>{{ site.lang() === 'hi' ? s.since + ' ' + site.w('since') : site.w('since') + ' ' + s.since }}</p>
@@ -72,7 +75,7 @@ import { StockList } from './stock-list';
         <article class="frame">
           <h3>{{ site.w('drugLicence') }}</h3>
           <dl>
-            <div><dt>{{ site.w('shopName') }}</dt><dd>{{ site.t(s.name) }}</dd></div>
+            <div><dt>{{ site.w('shopName') }}</dt><dd>{{ s.name.en }}</dd></div>
             @if (site.t(s.holder)) {
               <div><dt>{{ site.w('holder') }}</dt><dd>{{ site.t(s.holder) }}</dd></div>
             }

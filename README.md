@@ -36,11 +36,12 @@ Workers & Pages > Create application > import this GitHub repository, then use:
      "sheetId": "SHEET_ID",
      "domains": ["guptamedical.in"],
      "sample": false,
+     "language": "hi",
      "showPrescription": true,
      "backup": { "Store name": ["गुप्ता मेडिकल", "Gupta Medical"], "Phone": ["9XXXXXXXXX", ""] }
    }
    ```
-   `sample: true` shows a sample notice and hides the site from Google Search. `showPrescription: false` hides Schedule H, H1 and X items.
+   `sample: true` shows a sample notice and hides the site from Google Search. `showPrescription: false` hides Schedule H, H1 and X items. `language` is the one a first-time visitor sees, `hi` or `en`.
 4. Add the domain to the Worker in Cloudflare (Settings > Domains & Routes). A subdomain works the same way.
 5. Before the domain is ready, preview the store at `https://<worker address>/?store=gupta`.
 6. Open `/check` and fix anything marked Missing. Then print the poster at `/qr`.

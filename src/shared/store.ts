@@ -28,6 +28,7 @@ export interface Store {
   name: Text;
   description: Text;
   sample: boolean;
+  language: Lang;
   tagline: Text;
   notice: Text;
   phone: string;
@@ -65,6 +66,8 @@ export interface Store {
 export interface Settings {
   sample?: boolean;
   showPrescription?: boolean;
+  /** Language a first-time visitor sees. */
+  language?: Lang;
 }
 export interface Skipped {
   tab: TabName;
@@ -256,6 +259,7 @@ export function buildStore(
       name: field('Store name'),
       description: field('Description'),
       sample: settings.sample === true,
+      language: settings.language === 'en' ? 'en' : 'hi',
       tagline: promo('Main line'),
       notice: promo('Notice'),
       phone: phoneNumber(raw('Phone')),

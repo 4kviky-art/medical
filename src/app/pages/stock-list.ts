@@ -47,7 +47,8 @@ const PAGE = 30;
             @for (i of found().slice(0, shown()); track $index) {
               <tr>
                 <th scope="row">
-                  {{ site.t(i.name) }}
+                  {{ i.name.en }}
+                  @if (site.hindi(i.name); as hi) {<small lang="hi">{{ hi }}</small>}
                   @if (i.generic) {<small>{{ i.generic }}</small>}
                   @if (i.type === 'rx') {<em>{{ site.w('rx') }}</em>}
                 </th>

@@ -13,9 +13,9 @@ import { Site } from '../site';
         <button type="button" class="btn" (click)="print()">Print poster</button>
       </div>
       <article class="poster">
-        <p class="p-name">{{ s.name.hi }}</p>
-        @if (s.name.en !== s.name.hi) {
-          <p class="p-en">{{ s.name.en }}</p>
+        <p class="p-name">{{ s.name.en }}</p>
+        @if (site.hindi(s.name); as hi) {
+          <p class="p-en" lang="hi">{{ hi }}</p>
         }
         <p class="p-ask">लाइसेंस, फार्मासिस्ट और दवा का स्टॉक देखने के लिए स्कैन करें</p>
         <p class="p-ask2">Scan to see our licence, pharmacist and medicine stock</p>
