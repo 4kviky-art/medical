@@ -39,6 +39,10 @@ describe('content rules', () => {
     expect(buildStore({}).store.language).toBe('hi');
     expect(buildStore({}, {}, { language: 'en' }).store.language).toBe('en');
   });
+  it('reads the colour theme, and stays green when the name is unknown', () => {
+    const pick = (v: string) => buildStore({ 'Colour theme': [v, ''] }).store.theme;
+    expect([pick(' Blue '), pick(''), pick('constructor')]).toEqual(['blue', 'green', 'green']);
+  });
   it('reads the shop photo and QR code from Drive links', () => {
     const s = buildStore({ 'QR code link': ['https://drive.google.com/file/d/qr1/view', ''] }).store;
     expect(s.qrCode).toContain('thumbnail?id=qr1');
